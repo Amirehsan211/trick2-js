@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Digital Clock</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #080b20, #15123b, #071e35);
+            background-size: 300% 300%;
+            animation: backgroundMove 10s ease infinite;
+            overflow: hidden;
+            color: white;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.6;
+            animation: float 7s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #7c3aed;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #06b6d4;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 650px;
+            padding: 55px 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            animation: appear 1s ease forwards;
+        }
+
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 13px;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        #demo {
+            font-size: clamp(25px, 5vw, 42px);
+            font-weight: 700;
+            line-height: 1.7;
+            text-transform: capitalize;
+            margin-bottom: 35px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        #demo em {
+            font-style: normal;
+            color: #22d3ee;
+            text-shadow: 0 0 20px #06b6d4;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .info-card {
+            padding: 25px 12px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: 0.4s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: rgba(34,211,238,0.12);
+            border-color: #22d3ee;
+            box-shadow: 0 10px 30px rgba(34,211,238,0.15);
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(16px, 3vw, 24px);
+            color: #67e8f9;
+            text-shadow: 0 0 15px rgba(34,211,238,0.5);
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                }
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(70px, 50px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px rgba(34,211,238,0.2); }
+            to { text-shadow: 0 0 25px rgba(34,211,238,0.5); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 18px;
+            }
+
+            .info {
+                gap: 10px;
+            }
+
+            .info-card {
+                padding: 20px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <p class="subtitle">Digital Time System</p>
+
+        <h1 id="demo"></h1>
+
+        <div class="info">
+
+            <div class="info-card">
+                <p>DATE</p>
+                <h2></h2>
+            </div>
+
+            <div class="info-card">
+                <p>LIVE TIME</p>
+                <h2></h2>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            MODERN CLOCK EXPERIENCE
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    const h2 = document.querySelectorAll('h2')
+    let myDay = new Date().getDay()
+    console.log(myDay);
+
+    let tex = ''
+
+    switch (myDay) {
+        case 0: tex = 'sunday'; break;
+        case 1: tex = 'monday'; break;
+        case 2: tex = 'tuesday'; break;
+        case 3: tex = 'wednesday'; break;
+        case 4: tex = 'thursday'; break;
+        case 5: tex = 'friday'; break;
+        case 6: tex = 'saturday'; break;
+
+    }
+    document.getElementById('demo').innerHTML = 'today is <em>' + tex + '</em> <br> ' 
+        + new Date().toLocaleDateString() + "<br>" 
+    h2[0].innerText = new Date().toLocaleDateString()
+    
+  setInterval(() => {
+    h2[1].innerText = new Date().toLocaleTimeString()
+    
+  }, 1000);
+
+</script>
+
+</html>
